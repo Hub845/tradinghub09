@@ -1,0 +1,39 @@
+name: Analysis feature checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/services/**'
+      - 'src/pages/chart/**'
+      - '.github/workflows/analysis-checks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run analysis unit tests
+        run: npm test -- --runInBand src/services/__tests__/technical-analysis.service.test.ts src/services/__tests__/trading-signal.service.test.ts
+
+      - name: Type-check application
+        run: npm run type-check
+
+      - name: Build production bundle
+        run: npm run build
