@@ -133,7 +133,9 @@ export const analyseCandles = (candles: AnalysisCandle[]): TechnicalAnalysisSnap
     const fastEma = fastEmaSeries[fastEmaSeries.length - 1];
     const slowEma = slowEmaSeries[slowEmaSeries.length - 1];
 
-    const macdLine = emaSeries(closes, 12).map((value, index) => value - emaSeries(closes, 26)[index]);
+    const macdFastSeries = emaSeries(closes, 12);
+    const macdSlowSeries = emaSeries(closes, 26);
+    const macdLine = macdFastSeries.map((value, index) => value - macdSlowSeries[index]);
     const validMacd = macdLine.filter(Number.isFinite);
     const signalSeries = emaSeries(validMacd, 9);
     const macdValue = validMacd[validMacd.length - 1];
