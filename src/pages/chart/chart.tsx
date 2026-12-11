@@ -10,6 +10,8 @@ import { useStore } from '@/hooks/useStore';
 import { ChartTitle, SmartChart, TGranularity, TStateChangeListener } from '@deriv-com/smartcharts-champion';
 import { useDevice } from '@deriv-com/ui';
 import ToolbarWidgets from './toolbar-widgets';
+import AnalysisPanel from './analysis-panel';
+import './analysis-panel.scss';
 import '@deriv-com/smartcharts-champion/dist/smartcharts.css';
 
 const Chart = observer(({ show_digits_stats }: { show_digits_stats: boolean }) => {
@@ -127,6 +129,7 @@ const Chart = observer(({ show_digits_stats }: { show_digits_stats: boolean }) =
                 leftMargin={80}
                 drawingToolFloatingMenuPosition={isMobile ? { x: 100, y: 100 } : { x: 200, y: 200 }}
             />
+            <AnalysisPanel symbol={symbol} granularity={granularity as TGranularity} getQuotes={getQuotes} />
         </div>
     );
 });
