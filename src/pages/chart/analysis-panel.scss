@@ -36,3 +36,18 @@
     .market-analysis { padding: 1.2rem; }
     .market-analysis__signal-row { align-items: flex-start; }
 }
+
+.market-analysis__scanner button {
+    border: 0;
+    border-radius: .6rem;
+    padding: .9rem 1.2rem;
+    background: var(--button-primary-default);
+    color: var(--text-colored-background);
+    font: inherit;
+    cursor: pointer;
+}
+.market-analysis__scanner button:disabled { opacity: .55; cursor: not-allowed; }
+.market-analysis__table-wrap { width: 100%; overflow-x: auto; margin-top: 1rem; }
+.market-analysis__table { width: 100%; border-collapse: collapse; font-size: 1.2rem; }
+.market-analysis__table th, .market-analysis__table td { padding: .9rem .7rem; border-bottom: 1px solid var(--border-normal, #d6d6d6); text-align: left; white-space: nowrap; }
+.market-analysis__table th { color: var(--text-less-prominent); font-weight: 600; }
