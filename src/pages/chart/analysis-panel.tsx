@@ -6,7 +6,7 @@ import { assessTradingSignal, type SignalAssessment } from '@/services/trading-s
 interface AnalysisPanelProps {
     symbol: string;
     granularity: TGranularity;
-    getQuotes: (params: { symbol: string; granularity: TGranularity; count: number; end: 'latest' }) => Promise<any>;
+    getQuotes: (params: any) => Promise<any>;
 }
 
 const timeframeLabel = (seconds: number) => {

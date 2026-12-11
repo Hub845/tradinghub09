@@ -6,7 +6,7 @@ import { assessTradingSignal, type SignalAssessment } from '@/services/trading-s
 interface MarketScannerProps {
     symbols: ActiveSymbol[];
     granularity: TGranularity;
-    getQuotes: (params: { symbol: string; granularity: TGranularity; count: number; end: 'latest' }) => Promise<any>;
+    getQuotes: (params: any) => Promise<any>;
 }
 
 interface ScanRow {

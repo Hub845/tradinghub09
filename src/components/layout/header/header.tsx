@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { observer } from 'mobx-react-lite';
+import { Link } from 'react-router';
 import { generateOAuthURL } from '@/components/shared';
 import Button from '@/components/shared_ui/button';
 import useActiveAccount from '@/hooks/api/account/useActiveAccount';
 import { useApiBase } from '@/hooks/useApiBase';
 import { useLogout } from '@/hooks/useLogout';
 import { useStore } from '@/hooks/useStore';
+import { usePrivateAuth } from '@/auth/PrivateAuthProvider';
 import { navigateToTransfer } from '@/utils/transfer-utils';
 import { Localize } from '@deriv-com/translations';
 import { Header, useDevice, Wrapper } from '@deriv-com/ui';
@@ -17,6 +19,7 @@ import MobileMenu from './mobile-menu';
 import './header.scss';
 
 const AppHeader = observer(() => {
+    const { user: membershipUser } = usePrivateAuth();
     const { isDesktop } = useDevice();
     const { isAuthorizing, activeLoginid, setIsAuthorizing, authData } = useApiBase();
     const { client } = useStore() ?? {};
@@ -243,6 +246,7 @@ const AppHeader = observer(() => {
                     {isDesktop ? <MenuItems /> : renderAccountSection('left')}
                 </Wrapper>
                 <Wrapper variant='right'>
+                    {membershipUser && <Link className='membership-account-link' to='/account'>Profile</Link>}
                     {renderAccountSection('right')}
                 </Wrapper>
             </Header>

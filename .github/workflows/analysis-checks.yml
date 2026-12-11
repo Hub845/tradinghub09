@@ -6,6 +6,12 @@ on:
     paths:
       - 'src/services/**'
       - 'src/pages/chart/**'
+      - 'src/auth/**'
+      - 'src/app/App.tsx'
+      - 'server/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'rsbuild.config.ts'
       - '.github/workflows/analysis-checks.yml'
   workflow_dispatch:
 
@@ -26,7 +32,10 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
+
+      - name: Run authentication security tests
+        run: npm run test:auth
 
       - name: Run analysis unit tests
         run: npm test -- --runInBand src/services/__tests__/technical-analysis.service.test.ts src/services/__tests__/trading-signal.service.test.ts
