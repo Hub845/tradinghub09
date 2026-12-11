@@ -13,6 +13,7 @@ import {
 } from '@/external/bot-skeleton';
 import { localize } from '@deriv-com/translations';
 import { TStrategy } from 'Types';
+import { updateBotXmlInstrument } from '@/services/instrument.service';
 import RootStore from './root-store';
 
 type IOnConfirmProps = {
@@ -147,6 +148,9 @@ export default class SaveModalStore implements ISaveModalStore {
             main_strategy.name = bot_name;
             main_strategy.save_type = is_local ? save_types.LOCAL : save_types.GOOGLE_DRIVE;
             xml = window.Blockly.utils.xml.textToDom(main_strategy.xml);
+        }
+        if (active_tab === 1 && dashboard.bot_builder_symbol) {
+            updateBotXmlInstrument(xml, dashboard.bot_builder_symbol);
         }
         xml.setAttribute('is_dbot', 'true');
         xml.setAttribute('collection', save_as_collection ? 'true' : 'false');
