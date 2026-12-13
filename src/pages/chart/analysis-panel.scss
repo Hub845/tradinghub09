@@ -1,0 +1,53 @@
+
+.market-analysis {
+    margin: 1.6rem 0;
+    padding: 1.6rem;
+    border: 1px solid var(--border-normal, #d6d6d6);
+    border-radius: 1rem;
+    background: var(--general-section-1);
+    color: var(--text-general);
+}
+.market-analysis__header, .market-analysis__signal-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.2rem;
+}
+.market-analysis__header h2, .market-analysis__details h3 { margin: 0 0 .4rem; font-size: 1.6rem; }
+.market-analysis__header p, .market-analysis__muted, .market-analysis__eyebrow, .market-analysis__details p { margin: 0; color: var(--text-less-prominent); font-size: 1.2rem; }
+.market-analysis__status { font-size: 1.2rem; color: var(--text-less-prominent); }
+.market-analysis__signal-row { margin: 1.6rem 0; padding: 1.2rem; border-radius: .8rem; background: var(--general-main-1); }
+.market-analysis__signal-row > div { display: flex; flex-direction: column; gap: .3rem; }
+.market-analysis__signal, .market-analysis__price strong { font-size: 2.2rem; }
+.market-analysis__signal--buy { color: #16834a; }
+.market-analysis__signal--sell { color: #c43d42; }
+.market-analysis__signal--wait { color: var(--text-prominent); }
+.market-analysis__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; }
+.market-analysis__grid article { display: flex; flex-direction: column; gap: .35rem; min-width: 0; padding: 1rem; border-radius: .7rem; background: var(--general-main-1); }
+.market-analysis__grid article span, .market-analysis__grid article small { color: var(--text-less-prominent); font-size: 1.15rem; }
+.market-analysis__grid article strong { font-size: 1.45rem; overflow-wrap: anywhere; }
+.market-analysis__details { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.6rem; margin-top: 1.6rem; }
+.market-analysis__details ul { margin: .6rem 0 0; padding-left: 1.8rem; }
+.market-analysis__details li { margin: .4rem 0; font-size: 1.2rem; }
+.market-analysis__disclaimer { margin: 1.2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--border-normal, #d6d6d6); color: var(--text-less-prominent); font-size: 1.1rem; }
+.market-analysis__message, .market-analysis__error { margin: 1.2rem 0 0; font-size: 1.3rem; }
+.market-analysis__error { color: #c43d42; }
+@media (max-width: 600px) {
+    .market-analysis { padding: 1.2rem; }
+    .market-analysis__signal-row { align-items: flex-start; }
+}
+
+.market-analysis__scanner button {
+    border: 0;
+    border-radius: .6rem;
+    padding: .9rem 1.2rem;
+    background: var(--button-primary-default);
+    color: var(--text-colored-background);
+    font: inherit;
+    cursor: pointer;
+}
+.market-analysis__scanner button:disabled { opacity: .55; cursor: not-allowed; }
+.market-analysis__table-wrap { width: 100%; overflow-x: auto; margin-top: 1rem; }
+.market-analysis__table { width: 100%; border-collapse: collapse; font-size: 1.2rem; }
+.market-analysis__table th, .market-analysis__table td { padding: .9rem .7rem; border-bottom: 1px solid var(--border-normal, #d6d6d6); text-align: left; white-space: nowrap; }
+.market-analysis__table th { color: var(--text-less-prominent); font-weight: 600; }

@@ -94,6 +94,12 @@ export default defineConfig({
   html: { template: './index.html' },
   server: {
     compress: true,
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:4004',
+        changeOrigin: false,
+      },
+    },
   },
   dev: { hmr: true },
   tools: {

@@ -17,6 +17,22 @@
     }
 }
 
+.membership-account-link {
+    margin-inline-end: 1.2rem;
+    color: var(--text-prominent);
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+
+    @include mobile-or-tablet-screen {
+        margin-inline-end: 0.6rem;
+    }
+}
+
 .account-switcher {
     &__item {
         .deriv-account-switcher-item {

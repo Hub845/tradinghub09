@@ -39,8 +39,11 @@
 import { observer } from 'mobx-react-lite';
 
 export const MenuItems = observer(() => {
-    // No menu items by default - add your custom menu items here
-    return null;
+    return (
+        <a className='app-header__menu' href='/analysis'>
+            Market Intelligence
+        </a>
+    );
 });
 
 export const TradershubLink = observer(() => {
