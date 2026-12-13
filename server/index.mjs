@@ -21,7 +21,7 @@ const start = async () => {
     }
     const mailer = createMailer();
     if (production && !mailer.configured) {
-        throw new Error('SMTP settings are required in production so account verification and recovery work.');
+        throw new Error('Configure RESEND_API_KEY or SMTP settings in production so account verification and recovery work.');
     }
 
     // Keep TLS enabled in production. Render's internal PostgreSQL endpoint may use
@@ -95,6 +95,6 @@ const start = async () => {
 };
 
 start().catch(error => {
-    console.error(error.message || 'Authentication service failed to start.');
+    console.error(error.message || 'Authentication service failed.');
     process.exitCode = 1;
 });
