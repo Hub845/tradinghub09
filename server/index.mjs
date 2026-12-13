@@ -24,9 +24,13 @@ const start = async () => {
         throw new Error('SMTP settings are required in production so account verification and recovery work.');
     }
 
+    // Keep TLS enabled in production. Render's internal PostgreSQL endpoint may use
+    // a self-signed certificate, so allow an explicit deployment override while
+    // retaining strict certificate verification by default.
+    const databaseSslRejectUnauthorized = process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== 'false';
     const database = new Pool({
         connectionString: process.env.DATABASE_URL,
-        ssl: production ? { rejectUnauthorized: true } : undefined,
+        ssl: production ? { rejectUnauthorized: databaseSslRejectUnauthorized } : undefined,
         max: Number(process.env.DB_POOL_SIZE) || 10,
         connectionTimeoutMillis: 10000,
         idleTimeoutMillis: 30000,
